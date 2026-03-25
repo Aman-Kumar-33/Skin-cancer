@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+
+    <header>
+      <nav>
+        <div class="logo"></div>
+        <div class="nav-links" style="display: flex; align-items: center">
+          <a href="predict.html" class="btn-primary">Initialize Scan</a>
+
+          <label class="theme-switch" for="theme-toggle">
+            <input type="checkbox" id="theme-toggle" />
+            <div class="slider round">
+              <svg
+                class="moon-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                ></path>
+              </svg>
+              <svg
+                class="sun-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </div>
+          </label>
+        </div>
+      </nav>
+    </header>
+
+    <main class="chat-wrapper">
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="header-info">
+            <h2>Clinical NLP Console</h2>
+            <p>Powered by Hugging Face Inference API</p>
+          </div>
+          <div class="system-status">
+            <span class="pulse-dot small"></span> Node Online
+          </div>
+        </div>
+
+        <div class="chat-history" id="chat-history">
+          <div class="message ai-message">
+            <div class="message-content">
+              <strong>System Initialized.</strong><br /><br />
+              Hello. I am your strictly-scoped Clinical Dermatology Assistant. I
+              am equipped to discuss skin health, the 7 classes of lesions in
+              the HAM10000 dataset, and the DenseNet121 architecture powering
+              this platform.<br /><br />
+              <em>How may I assist your clinical inquiry today?</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Query the medical database..."
+            autocomplete="off"
+          />
+          <button id="send-btn" class="send-btn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+
+        <div class="chat-disclaimer">
+          ⚠️ AI models can make mistakes. Always verify medical information with
+          a certified healthcare provider.
+        </div>
+      </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/chat.js"></script>
+  </body>
+</html>

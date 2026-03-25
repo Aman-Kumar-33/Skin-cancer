@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinical Skin Lesion Analysis</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+
+    <header class="hero">
+      <nav>
+        <div class="logo"></div>
+        <div class="nav-links" style="display: flex; align-items: center">
+          <a href="predict.html" class="btn-primary">Initialize Scan</a>
+          <a href="chat.html" class="btn-secondary">Consult AI</a>
+
+          <label class="theme-switch" for="theme-toggle">
+            <input type="checkbox" id="theme-toggle" />
+            <div class="slider round">
+              <svg
+                class="moon-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                ></path>
+              </svg>
+              <svg
+                class="sun-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </div>
+          </label>
+        </div>
+      </nav>
+      <div class="hero-content">
+        <h1>Diagnostic Precision,<br />Powered by Deep Learning.</h1>
+        <p>
+          Select a node below to explore our end-to-end dermatological AI
+          pipeline.
+        </p>
+      </div>
+    </header>
+
+    <section class="flowchart-container">
+      <div class="cards-accordion">
+        <div class="flow-card active" data-step="1">
+          <div class="card-inner">
+            <div class="step-indicator">01</div>
+            <div class="card-content">
+              <h3>Dataset Refining</h3>
+              <p>
+                Raw clinical data requires rigorous sanitization. We map
+                high-resolution dermatoscopic images to clinical metadata,
+                strictly filtering out duplicates and multi-angle lesions to
+                guarantee a mathematically pristine validation set with zero
+                data leakage.
+              </p>
+
+              <div class="animation-canvas">
+                <div class="filter-line"></div>
+                <div class="data-drop good d1"></div>
+                <div class="data-drop bad d2"></div>
+                <div class="data-drop good d3"></div>
+                <div class="data-drop bad d4"></div>
+                <div class="clean-database"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-card" data-step="2">
+          <div class="card-inner">
+            <div class="step-indicator">02</div>
+            <div class="card-content">
+              <h3>Data Augmentation</h3>
+              <p>
+                To combat severe medical class imbalances, we establish robust
+                spatial invariants. Our dataset is multiplied through aggressive
+                augmentation, applying real-time PyTorch
+                transformations—including stochastic rotations, horizontal
+                flips, and color jitter.
+              </p>
+
+              <div class="animation-canvas">
+                <div class="base-image"></div>
+                <div class="clone rotate-clone"></div>
+                <div class="clone flip-clone"></div>
+                <div class="clone scale-clone"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-card" data-step="3">
+          <div class="card-inner">
+            <div class="step-indicator">03</div>
+            <div class="card-content">
+              <h3>DenseNet121 Core</h3>
+              <p>
+                Our classification engine uses DenseNet topology. By
+                establishing "skip connections" that link early convolutional
+                layers directly to the deepest layers, the network maximizes
+                gradient flow, perfectly extracting the faintest micro-textures
+                of malignant lesions.
+              </p>
+
+              <div class="animation-canvas">
+                <div class="layer-node node-1"></div>
+                <div class="layer-node node-2"></div>
+                <div class="layer-node node-3"></div>
+                <div class="layer-node node-4"></div>
+                <div class="dense-arc arc-1-2"></div>
+                <div class="dense-arc arc-1-3"></div>
+                <div class="dense-arc arc-1-4"></div>
+                <div class="dense-arc arc-2-4"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-card" data-step="4">
+          <div class="card-inner">
+            <div class="step-indicator">04</div>
+            <div class="card-content">
+              <h3>Clinical Inference</h3>
+              <p>
+                Deployed via a high-concurrency FastAPI bridge, the system
+                processes user uploads in milliseconds. Images pass through the
+                evaluated weights, outputting a highly calibrated Softmax
+                probability distribution across all 7 pathological classes.
+              </p>
+
+              <div class="animation-canvas flex-row">
+                <div class="tensor-input"></div>
+                <div class="arrow-right"></div>
+                <div class="chart-container">
+                  <div class="prob-row">
+                    <span class="label">MEL</span>
+                    <div class="bar-track">
+                      <div class="bar-fill high"></div>
+                    </div>
+                  </div>
+                  <div class="prob-row">
+                    <span class="label">NV</span>
+                    <div class="bar-track">
+                      <div class="bar-fill low"></div>
+                    </div>
+                  </div>
+                  <div class="prob-row">
+                    <span class="label">BKL</span>
+                    <div class="bar-track">
+                      <div class="bar-fill very-low"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-card" data-step="5">
+          <div class="card-inner">
+            <div class="step-indicator">05</div>
+            <div class="card-content">
+              <h3>Hugging Face API</h3>
+              <p>
+                Raw probabilities are clinically sterile. We securely route the
+                network's final output tensor to the Hugging Face Inference API.
+                A cloud-hosted language model translates the complex data into
+                an empathetic, human-readable summary with next steps.
+              </p>
+
+              <div class="animation-canvas">
+                <div class="api-packet"></div>
+                <div class="cloud-node">
+                  <div class="cloud-part main"></div>
+                  <div class="cloud-part left"></div>
+                  <div class="cloud-part right"></div>
+                </div>
+                <div class="nlp-lines">
+                  <div class="nlp-line l1"></div>
+                  <div class="nlp-line l2"></div>
+                  <div class="nlp-line l3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

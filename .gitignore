@@ -1,0 +1,16 @@
+# .gitignore
+
+# Environments
+__pycache__/
+venv/
+env/
+.env
+
+# Datasets and Images
+data/
+*.jpg
+*.jpeg
+*.png
+*.csv
+# Ignore the large combined model file
+model/*.pth

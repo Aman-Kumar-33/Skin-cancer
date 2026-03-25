@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+
+    <header>
+      <nav>
+        <div class="logo"></div>
+        <div class="nav-links" style="display: flex; align-items: center">
+          <a href="index.html" class="btn-secondary" style="border: none"
+            >Pipeline Overview</a
+          >
+
+          <label class="theme-switch" for="theme-toggle">
+            <input type="checkbox" id="theme-toggle" />
+            <div class="slider round">
+              <svg
+                class="moon-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                ></path>
+              </svg>
+              <svg
+                class="sun-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </div>
+          </label>
+        </div>
+      </nav>
+    </header>
+
+    <main class="dashboard-container">
+      <div class="panel upload-panel" id="upload-panel">
+        <h2 class="section-title">Clinical Image Upload</h2>
+        <p class="subtitle">
+          Upload a dermatoscopic image for DenseNet121 analysis.
+        </p>
+
+        <div class="upload-zone" id="drop-zone">
+          <input type="file" id="file-input" accept="image/*" hidden />
+
+          <div class="upload-placeholder" id="upload-placeholder">
+            <div class="upload-icon">📁</div>
+            <p>Drag & Drop image here</p>
+            <span class="or-text">or</span>
+            <button
+              class="btn-secondary"
+              onclick="document.getElementById('file-input').click()"
+            >
+              Browse Files
+            </button>
+          </div>
+
+          <div class="preview-container hidden" id="preview-container">
+            <img id="image-preview" src="" alt="Lesion Preview" />
+            <div class="scanning-laser hidden" id="scanning-laser"></div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-primary hidden" id="scan-btn" style="width: 100%">
+            Initialize Neural Scan
+          </button>
+        </div>
+        <p id="error-message" class="error-text hidden"></p>
+      </div>
+
+      <div class="panel results-panel hidden" id="results-panel">
+        <h2 class="section-title">Diagnostic Results</h2>
+
+        <div class="primary-diagnosis">
+          <p>Primary Classification:</p>
+          <h1 id="predicted-class">Awaiting Scan...</h1>
+          <div class="confidence-badge" id="confidence-badge">
+            0% Confidence
+          </div>
+        </div>
+
+        <div class="chart-container full-width">
+          <p>Probability Distribution Tensor:</p>
+          <div id="probability-bars" class="probability-bars"></div>
+        </div>
+
+        <div class="action-row mt-2">
+          <button class="btn-primary" id="summarize-btn">
+            Explain with Hugging Face LLM
+          </button>
+        </div>
+
+        <div class="ai-summary-box hidden" id="ai-summary-box">
+          <div class="loader hidden" id="llm-loader">
+            Generating clinical summary...
+          </div>
+          <p id="ai-summary-text"></p>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+  </body>
+</html>
